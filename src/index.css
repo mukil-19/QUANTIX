@@ -1,0 +1,197 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "katex/dist/katex.min.css";
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    margin: 0;
+  }
+
+  html.dark body {
+    background-color: #0b1120;
+    color: #e2e8f0;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Smooth readable prose styling for QUANTIX answers */
+.quantix-prose {
+  font-size: 0.985rem;
+  line-height: 1.7;
+  max-width: 72ch;
+}
+
+.quantix-prose > *:first-child {
+  margin-top: 0;
+}
+
+.quantix-prose > *:last-child {
+  margin-bottom: 0;
+}
+
+.quantix-prose p {
+  margin: 0.7rem 0;
+}
+
+.quantix-prose h1,
+.quantix-prose h2,
+.quantix-prose h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  margin: 1.3rem 0 0.5rem;
+}
+
+.quantix-prose h1 {
+  font-size: 1.3rem;
+}
+
+.quantix-prose h2 {
+  font-size: 1.15rem;
+}
+
+.quantix-prose h3 {
+  font-size: 1.02rem;
+}
+
+.quantix-prose ul,
+.quantix-prose ol {
+  margin: 0.65rem 0;
+  padding-left: 1.45rem;
+}
+
+.quantix-prose ul {
+  list-style-type: disc;
+}
+
+.quantix-prose ol {
+  list-style-type: decimal;
+}
+
+.quantix-prose li {
+  margin: 0.35rem 0;
+}
+
+.quantix-prose li > p {
+  margin: 0.25rem 0;
+}
+
+.quantix-prose strong {
+  font-weight: 600;
+}
+
+.quantix-prose blockquote {
+  margin: 0.9rem 0;
+  padding: 0.65rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #e2e8f0;
+  background-color: #f1f5f9;
+}
+
+html.dark .quantix-prose blockquote {
+  border-color: #1e293b;
+  background-color: #111827;
+}
+
+.quantix-prose hr {
+  margin: 1.25rem 0;
+  border: 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+html.dark .quantix-prose hr {
+  border-top-color: #1e293b;
+}
+
+.quantix-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.quantix-prose th,
+.quantix-prose td {
+  border: 1px solid #e2e8f0;
+  padding: 0.5rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.quantix-prose th {
+  background-color: #f1f5f9;
+  font-weight: 600;
+}
+
+html.dark .quantix-prose th,
+html.dark .quantix-prose td {
+  border-color: #1e293b;
+}
+
+html.dark .quantix-prose th {
+  background-color: #131c31;
+}
+
+/* KaTeX overflow safety */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.45rem 0;
+  margin: 0.85rem 0 !important;
+}
+
+.katex {
+  font-size: 1.05em;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Quiet custom scrollbars */
+.quantix-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.quantix-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.quantix-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+html.dark .quantix-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.38);
+}

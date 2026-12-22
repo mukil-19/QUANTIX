@@ -1,0 +1,6 @@
+{
+  "name": "QUANTIX",
+  "description": "QUANTIX is an intelligent doubt solver for students across Maths, Physics, Chemistry, AI, Biology, and Coding with image and document uploads, equation rendering, math verification, and saved study history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
